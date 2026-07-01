@@ -28,3 +28,7 @@ Thumbs.db
 desktop.ini
 .idea/
 .vscode/
+
+# Identity hygiene: SessionStart/SessionEnd hook trails embed the absolute cwd
+# (C:\Users\<username>\...) as content; never commit them (rules/publishing.md).
+docs/audits/session_trail_*.md

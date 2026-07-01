@@ -1,0 +1,48 @@
+[project]
+name = "tennis-stale-p"
+version = "0.0.1"
+description = "Stale in-play p mispricing in elite tennis — offline calibration/resolution gate + advisory decision layer"
+readme = "README.md"
+requires-python = "==3.11.9"
+license = { text = "CC-BY-NC-SA-4.0" }
+# Runtime deps. Exact pins are frozen in uv.lock (which also fixes the transitively
+# bundled OpenBLAS in the numpy/scipy wheels — see research_data-sourcing §5).
+dependencies = [
+    "numpy>=2.1,<2.3",
+    "scipy>=1.14,<1.16",
+    "pandas>=2.2,<2.4",
+    "statsmodels>=0.14,<0.15",
+    "pyarrow>=17,<19",
+    "pyyaml>=6,<7",
+    "jsonschema>=4.23,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9",
+    "ruff>=0.6,<0.7",
+]
+
+[project.scripts]
+# Runnable entrypoint per test-design §10a: `uv run tennis-stale-reproduce`
+# (equivalently `uv run python -m tennis_stale.reproduce`).
+tennis-stale-reproduce = "tennis_stale.reproduce:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tennis_stale"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/s-koirala/tennis-stale-p-backtest/config/reprolog.schema.json",
+  "title": "ReproLog",
+  "description": "Reproducibility envelope emitted before every artifact write. The 13-field core is the offline Sackmann/point-data substrate envelope mandated by CLAUDE.md (git HEAD, pip-freeze SHA-256, dataset checksum, RNG seed, model hash) and test-design_2026-06-30 §10. The two conditional fields (point_event_tape_sha256, eprocess_ledger_hash) extend the envelope to the P5 live/replay record-and-replay case (plan Phase-0 & Phase-5): a live point-by-point feed is a non-deterministic external input, so P5 reproducibility is over the append-only captured tape and the append-ordered e-process ledger, not seed+config. This committed schema — not prose — is the authority; its own SHA-256 is logged in every record via schema_sha256.",
+  "type": "object",
+  "required": [
+    "run_id",
+    "timestamp",
+    "phase",
+    "git_head",
+    "git_dirty",
+    "pip_freeze_sha256",
+    "pip_freeze_path",
+    "dataset_checksums",
+    "data_vendor",
+    "snapshot_date",
+    "rng_seed",
+    "config_resolved_sha256",
+    "model_hash",
+    "runtime",
+    "schema_sha256"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "phase": {
+      "type": "string",
+      "enum": ["validation", "backtest", "calibration", "inference", "live", "replay"]
+    },
+    "hypothesis_id": { "type": ["string", "null"], "pattern": "^H[0-9]{3}$" },
+    "git_head": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "git_dirty": { "type": "boolean" },
+    "pip_freeze_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "pip_freeze_path": { "type": "string", "minLength": 1 },
+    "dataset_checksums": {
+      "description": "Map of logical dataset name -> canonicalised SHA-256 of the frozen bytes.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+    },
+    "data_vendor": { "type": "string", "minLength": 1 },
+    "snapshot_date": { "type": "string", "format": "date" },
+    "upstream_pins": {
+      "description": "Immutable upstream identity per source: {repo_url, commit_sha, snapshot_date}.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repo_url", "commit_sha", "snapshot_date"],
+        "properties": {
+          "repo_url": { "type": "string" },
+          "commit_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+          "snapshot_date": { "type": "string", "format": "date" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "rng_seed": { "type": "integer", "minimum": 0 },
+    "config_resolved_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "model_hash": {
+      "description": "SHA-256 of the serialized fitted-parameter bundle {kappa, delta(p), de-vig params, m*, f*} + code/config commit. For stages with no fitted model it is the digest of the canonical empty bundle (never a constant or null).",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["python_version", "platform", "blas_provider"],
+      "properties": {
+        "python_version": { "type": "string", "minLength": 1 },
+        "platform": { "type": "string", "minLength": 1 },
+        "blas_provider": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "schema_sha256": {
+      "description": "SHA-256 of this committed schema file, so two builds cannot silently diverge on what the schema means.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "point_event_tape_sha256": {
+      "description": "P5 conditional: SHA-256 of the append-only normalised point-event tape captured at live ingest; serves as the P5 dataset_checksum.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "eprocess_ledger_hash": {
+      "description": "P5 conditional: running SHA-256 of the append-ordered game/decision ledger, bound into the online-recalibration model_hash transition sequence.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "phase": { "enum": ["live", "replay"] } } },
+      "then": { "required": ["point_event_tape_sha256", "eprocess_ledger_hash"] }
+    }
+  ],
+  "additionalProperties": false
+}

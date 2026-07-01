@@ -1,0 +1,85 @@
+# Family-wise multiple-testing register (multipletest-gate).
+# Frozen as a Phase-0 precondition BEFORE any scored result; its content is bound into
+# the pre-registration design SHA (config_resolved_sha256). Axis set matches
+# research_test-design_2026-06-30 §7 and plan_phased-implementation §Phase-0/§Phase-4.
+# Until this file is committed and K minted, the gate is `unfrozen` and no P&L / scored
+# calibration-resolution result may run against it.
+
+family_id: tennis_stale_p_H001
+created: 2026-07-01
+status: frozen
+correction_method: hansen_spa          # primary (Hansen 2005 SPA); white_rc as documented cross-check
+correction_cross_check: white_rc        # White 2000 Reality Check
+alpha_FWE: 0.05                          # pre-registered family-wise level; the single literal decision constant (test-design §7)
+
+# ----- Root RNG seed (the one no-magic-number exemption, test-design §10) -----
+# Literal value = pre-registration ISO date as YYYYMMDD; a fixed, documented provenance,
+# covered by config_resolved_sha256. Child streams are spawned deterministically.
+rng_root_seed: 20260701
+seed_derivation:
+  method: "numpy.random.SeedSequence(rng_root_seed).spawn() keyed by fixed named-stage ordering"
+  named_stages:                         # order is load-bearing; do not reorder post-freeze
+    - eb_kappa_cv
+    - delta_p_calibration_resample
+    - walk_forward_m_grid
+    - kelly_sizing_sim
+    - reliability_brier_confidence_sequence
+    - stationary_bootstrap_sharpe
+    - spa_rc_calendar_block          # draws the CALENDAR-PERIOD index, not the per-bet index
+
+# ----- Strategy family axes -----
+# Each member is a named, pre-registered modeling choice (not a tuned threshold). The
+# margin axis members are empirical-quantile LEVELS; the realized threshold value at each
+# level is data-derived per walk-forward fold, so no magic number is introduced.
+axes:
+  calibration_method:                   # varies g(p_hat_t); active for BOTH loss objects
+    members: [isotonic_logistic, spline_natural_cubic_df4, platt_logistic]
+    rationale: "the three standard probability-calibration families: nonparametric monotone; smooth flexible (low-df natural cubic spline); parametric 2-param (Platt). Analogue method Montagna et al. 2019/2021 doi:10.1007/s10260-020-00535-5."
+  margin_m_quantile_level:              # changes the entered-games subset; active for BOTH objects
+    members: [0.50, 0.60, 0.70, 0.80, 0.90]
+    rationale: "upper-half decile-spaced empirical quantiles of the in-sample edge/s_t distribution; the grid is data-defined (quantile levels), scored out-of-fold on the price-free Brier-skill objective (test-design §4)."
+  surface_tour_partition:               # active for BOTH objects
+    members: [pooled, hard, clay, grass, atp, wta]
+    rationale: "exhaustive natural partitions of the elite universe (pooled + three surfaces + two tours)."
+  kelly_lambda_rule:                    # staking; affects CLV only, NOT a probability forecast's Brier score
+    members: [flat_baseline, uncertainty_adjusted_fractional]
+    rationale: "flat retained as the CV baseline (i.i.d.-cleaner return units for Sharpe); uncertainty-adjusted fractional Kelly lambda(Var(q_hat)) is the live-tool rule. Base fraction f is CV-selected within-fold (a nuisance selection, logged per fold, not a family member)."
+  price_anchor_source:                  # CONDITIONAL: prospective/CLV path only; inactive offline
+    members: [none_paper, kalshi_games_total, us_sportsbook_next_game]
+    conditional: "enters ONLY when a price anchor is used (secondary CLV object); the offline price-free primary does not activate this axis."
+    rationale: "the anchor sources the venue survey identified (paper/no-anchor, Kalshi games-total, US-sportsbook next-game); de-vig method is folded in per anchor."
+
+# ----- Family cardinality K, per loss functional (test-design §7, §9) -----
+# PRIMARY (offline, price-free): the paired per-game Brier-skill differential of g(p_hat_t)
+# over the opening line g(p_0). A probability forecast's Brier score is invariant to staking
+# and to any price anchor, so kelly_lambda_rule and price_anchor_source are INACTIVE here.
+# SECONDARY (prospective): the post-cost CLV series; all five axes active.
+cardinality:
+  primary_brier_skill:
+    active_axes: [calibration_method, margin_m_quantile_level, surface_tour_partition]
+    K: 90                               # 3 * 5 * 6
+  secondary_clv:
+    active_axes: [calibration_method, margin_m_quantile_level, surface_tour_partition, kelly_lambda_rule, price_anchor_source]
+    K: 540                              # 3 * 5 * 6 * 2 * 3
+
+# ----- Resampling unit (test-design §7): calendar-aware, matches the HAC dependence model -----
+resampling:
+  unit: calendar_block                  # tournament-week/day block, NOT single game/bet
+  block_definition: tournament_day
+  scheme: stationary_bootstrap          # Politis & Romano 1994 doi:10.1080/01621459.1994.10476870
+  block_length_selection: politis_white_2004_automatic   # DOI pinned at blocker B4 resolution
+  n_boot: 1000                          # Davison & Hinkley 1997 §2.5.1 / Efron & Tibshirani 1993 §19 convention
+  studentization: "paired Brier-skill differential standardized as d_bar / sigma_hat (Hansen 2005); pinned before freeze"
+
+# ----- Blocking precondition (test-design §7 distributional precondition; plan Phase-4) -----
+size_correctness_unit_test:
+  status: required_before_any_real_data_run
+  spec: "simulate a no-skill null (g(p_hat_t)=g(p_0) in expectation) carrying the project's contemporaneous cross-sectional + serial (calendar-block) dependence; confirm SPA/RC family-wise rejection rate <= alpha_FWE at K. The gate may NOT be run against real data until this test passes."
+
+# ----- Reporting discipline (two distinct objects; test-design §7) -----
+reporting:
+  object_1: "SPA/RC family-wise p-value for H0 (offline: no strategy has positive Brier skill over g(p_0))"
+  object_2: "selection-adjusted CI on the winner's mean skill differential (studentized bootstrap on the max-statistic) — NOT a marginal single-config CI"
+  headline_gate: "SPA/RC p < alpha_FWE AND selection-adjusted skill-differential CI lower bound > 0 at K_primary"
+
+hypotheses: []                          # appended as scored results are registered (none yet; pre-data)
