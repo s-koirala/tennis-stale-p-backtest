@@ -34,7 +34,7 @@ Compiled with Claude (Opus 4.8) acting as orchestrator and via specialized subag
 
 ## Reproducibility (Phase 0 task)
 
-`git init`; pin deps via `uv`; log git HEAD + `pip freeze` SHA-256 + dataset checksums + RNG seed per run (ReproLog). Not yet a git repo.
+Repo is git-initialised and hosted at [github.com/s-koirala/tennis-stale-p-backtest](https://github.com/s-koirala/tennis-stale-p-backtest). The remaining Phase-0 reproducibility envelope is pending: pin deps via `uv` (`uv.lock`), instantiate `config/reprolog.schema.json` + `config/multipletest_family.yaml`, and log git HEAD + `pip freeze` SHA-256 + dataset checksums + RNG seed per run (ReproLog).
 
 ## Residual risk
 
