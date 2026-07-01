@@ -9,6 +9,16 @@ Upstream frame: [docs/00_scope_and_hypothesis_2026-06-30.md](../00_scope_and_hyp
 Synthesises: [research_data-sourcing](../research/research_data-sourcing_2026-06-30.md), [research_mechanism-stale-p](../research/research_mechanism-stale-p_2026-06-30.md), [research_market-microstructure](../research/research_market-microstructure_2026-06-30.md), [research_test-design](../research/research_test-design_2026-06-30.md)
 Operating flow (conceptual, tentative): [operating_flow_2026-07-01](../operating_flow_2026-07-01.md)
 
+> **EXECUTION STATUS (2026-07-01).** Phases 0–3 executed: pre-freeze blockers B1–B5 resolved+verified
+> ([audit_trail_pre-freeze-blockers](../audits/audit_trail_pre-freeze-blockers_2026-07-01.md)); the
+> reproducible substrate + P1–P3 estimator/decision code are built, audited (5-auditor round,
+> [audit_trail_phase0-3](../audits/audit_trail_phase0-3_2026-07-01.md)), and pass 28 tests; `design.md`
+> is **frozen** (SHA `502ac01e735e…`) with a power analysis. **P1+ is halted on a data-sourcing
+> re-scope:** the primary Sackmann Slam/ATP/WTA repos are **404** (only `tennis_MatchChartingProject`
+> survives). Operator actions, the substrate decision, and Sportradar onboarding are in
+> [memo_operator-interfacing](../memo_operator-interfacing_2026-07-01.md); changelog in
+> [CHANGELOG.md](../../CHANGELOG.md).
+
 ---
 
 ## Executive summary

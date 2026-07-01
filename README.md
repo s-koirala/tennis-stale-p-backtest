@@ -21,7 +21,12 @@ Status: **design / dossier compilation** (pre-data). Cwd matches `**/*backtest*/
 | `docs/plan/` | Phased implementation plan |
 | `docs/operating_flow_*.md`, `docs/diagrams/` | Conceptual operating-flow doc + flowchart SVG (tentative) |
 | `docs/audits/` | Audit trail |
+| `docs/memo_operator-interfacing_*.md` | Operator hand-off: data-substrate decision, registrations, Sportradar onboarding |
 | `docs/decisions/` | ADRs |
+| `CHANGELOG.md` | Keep-a-Changelog release log |
+| `hypothesis_backlog.md`, `research/01_hypothesis_register/H001/` | Hypothesis register + frozen `design.md` + power analysis |
+| `pyproject.toml`, `uv.lock`, `.python-version` | Pinned environment |
+| `config/reprolog.schema.json`, `config/multipletest_family.yaml` | ReproLog schema + frozen multiple-testing family |
 | `data/{raw,interim,processed}` | Data (gitignored at Phase 0) |
 | `src/` | Pipeline code (Phase 0+) |
 | `config/` | `multipletest_family.yaml`, run configs |
@@ -42,6 +47,6 @@ Audit-remediate loop converged in 3 rounds — see [docs/audits/audit_trail_stal
 
 **Phase-0–3 update (2026-07-01, branch `phase0-3-preregistration`).** Pre-freeze blockers B1–B5 are resolved + adversarially verified ([docs/audits/audit_trail_pre-freeze-blockers_2026-07-01.md](docs/audits/audit_trail_pre-freeze-blockers_2026-07-01.md)); the substrate is built and passed a 5-auditor round ([docs/audits/audit_trail_phase0-3_2026-07-01.md](docs/audits/audit_trail_phase0-3_2026-07-01.md)). Surviving residual, all disclosed:
 
-1. **DATA-SOURCING RE-SCOPE (new, gating P1+).** The plan's primary offline substrate — Sackmann `tennis_slam_pointbypoint`, `tennis_atp`, `tennis_wta` — is **gone** (HTTP 404; the `JeffSackmann` account exposes only `tennis_MatchChartingProject`, verified this session). Per the Phase-0 kill criterion the entrypoint **halts**; the re-scoped substrate is the Match Charting Project point files (pinned commit `2c59eef1`) with a **coverage-bias caveat** (charted matches, non-systematic) and `p_0` reconstructed within-repo. This is the binding item for P1+ and needs operator authorisation (`--substrate mcp`) plus a re-audit of the re-scope's external validity.
+1. **DATA-SOURCING RE-SCOPE (new, gating P1+).** The plan's primary offline substrate — Sackmann `tennis_slam_pointbypoint`, `tennis_atp`, `tennis_wta` — is **gone** (HTTP 404; the `JeffSackmann` account exposes only `tennis_MatchChartingProject`, verified this session). Per the Phase-0 kill criterion the entrypoint **halts**; the re-scoped substrate is the Match Charting Project point files (pinned commit `2c59eef1`) with a **coverage-bias caveat** (charted matches, non-systematic) and `p_0` reconstructed within-repo. This is the binding item for P1+ and needs operator authorisation (`--substrate mcp`) plus a re-audit of the re-scope's external validity. **See the operator hand-off:** [docs/memo_operator-interfacing_2026-07-01.md](docs/memo_operator-interfacing_2026-07-01.md) (substrate options A/B, registrations, Sportradar onboarding).
 2. **O'Malley break-point triple — RECONCILED** to a self-consistent quadruple (118/208 = 56.7% vs 2,101/3,156 = 66.6%; unpooled two-proportion p = 0.0054), attributed to the **grey-literature (tier-5)** NESSIS 2007 deck (substance not independently re-extractable from the compressed PDF; **non-load-bearing** — g is evaluated only at 0-0). The direction (K&M 2001) is robust.
 3. **Empirical no-look-ahead + calendar-block anytime-size** cannot be verified until the fold-driving orchestration (fetch→fold→fit) and the Phase-4 dependence-aware size test run on real data; the shipped i.i.d. size baseline passes but does not certify size under the project's cross-sectional dependence. Fast-moving venue/fee facts remain self-flagged unverified.
