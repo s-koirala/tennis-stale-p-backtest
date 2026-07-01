@@ -1,0 +1,135 @@
+<svg width="680" height="1096" viewBox="0 0 680 1096" role="img" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Operating flowchart for the tennis stale-p service-game advisory toolkit</title>
+<desc>Conceptual, tentative design sketch (not a frozen spec, not a pre-registration): Data sources feed an offline calibration-and-resolution gate that must pass first. If it passes, a live tool computes the level-difference serve signal s_t = p-hat_t minus p0, fair value, edge, and a provisional uncertainty-adjusted Kelly stake from a lagging stat feed and user-input odds. A human executes manually. Every service game is shadow-logged and monitored with anytime-valid inference. The terminal decision is two-stage: a primary price-free calibration/resolution gate decides go (ship as validated advisory) versus shelve/iterate, and a separate secondary CLV gate governs only whether the stake fraction lambda_t is scaled; a calibration-pass with a null CLV yields an honest-but-not-tradable advisory that holds lambda_t.</desc>
+<defs>
+<marker id="ah" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8c96a0"/></marker>
+<marker id="aht" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0F6E56"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="1096" fill="#ffffff"/>
+
+<text x="40" y="22" font-size="15" font-weight="500" fill="#1f2328">toolkit operating flow — service-game advisory</text>
+<text x="40" y="51" font-size="10" font-style="italic" fill="#993C1D">conceptual / tentative — design sketch, not a frozen spec, not a pre-registration</text>
+<rect x="40" y="32" width="11" height="11" rx="2" fill="#E1F5EE" stroke="#0F6E56"/><text x="56" y="41" font-size="10" fill="#57606a">data / validated</text>
+<rect x="168" y="32" width="11" height="11" rx="2" fill="#f6f8fa" stroke="#8c96a0"/><text x="184" y="41" font-size="10" fill="#57606a">process step</text>
+<rect x="285" y="32" width="11" height="11" rx="2" fill="#FAECE7" stroke="#993C1D"/><text x="301" y="41" font-size="10" fill="#57606a">gate / decision</text>
+<line x1="418" y1="37" x2="436" y2="37" stroke="#0F6E56" stroke-width="1.4" stroke-dasharray="5 4"/><text x="441" y="41" font-size="10" fill="#57606a">feedback</text>
+
+<rect x="210" y="56" width="260" height="46" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="340" y="77" font-size="12.5" font-weight="500" fill="#04342C" text-anchor="middle">offline point data</text>
+<text x="340" y="92" font-size="10.5" fill="#0F6E56" text-anchor="middle">Sackmann slams + Elo p0</text>
+<line x1="340" y1="102" x2="340" y2="119" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<rect x="210" y="120" width="260" height="48" rx="8" fill="#f6f8fa" stroke="#8c96a0"/>
+<text x="340" y="140" font-size="12.5" font-weight="500" fill="#1f2328" text-anchor="middle">build g(p-hat_t) + signal s_t = p-hat_t − p0</text>
+<text x="340" y="156" font-size="10.5" fill="#57606a" text-anchor="middle">calibration + resolution vs g(p0) · leak-checked</text>
+<line x1="340" y1="168" x2="340" y2="181" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<polygon points="340,182 435,216 340,250 245,216" fill="#FAECE7" stroke="#993C1D"/>
+<text x="340" y="212" font-size="9.5" fill="#4A1B0C" text-anchor="middle">calibrated &amp; resolves</text>
+<text x="340" y="226" font-size="9.5" fill="#4A1B0C" text-anchor="middle">past the opening line?</text>
+<rect x="498" y="199" width="138" height="34" rx="8" fill="#F5C4B3" stroke="#993C1D"/>
+<text x="567" y="220" font-size="10.5" fill="#4A1B0C" text-anchor="middle">shelve — rejected</text>
+<line x1="435" y1="216" x2="497" y2="216" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="466" y="210" font-size="10" fill="#57606a" text-anchor="middle">no</text>
+<text x="353" y="266" font-size="10" fill="#57606a">yes</text>
+<line x1="340" y1="250" x2="340" y2="279" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<line x1="40" y1="273" x2="300" y2="273" stroke="#8c96a0" stroke-dasharray="3 4" opacity="0.55"/>
+<line x1="380" y1="273" x2="640" y2="273" stroke="#8c96a0" stroke-dasharray="3 4" opacity="0.55"/>
+<text x="40" y="270" font-size="10" font-weight="500" fill="#57606a">live tool — only after the gate passes</text>
+
+<rect x="40" y="281" width="150" height="48" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="115" y="301" font-size="12.5" font-weight="500" fill="#04342C" text-anchor="middle">live stat feed</text>
+<text x="115" y="316" font-size="9.5" fill="#0F6E56" text-anchor="middle">lagging ok · manual entry</text>
+<rect x="490" y="281" width="150" height="48" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="565" y="301" font-size="12.5" font-weight="500" fill="#04342C" text-anchor="middle">price</text>
+<text x="565" y="316" font-size="9.5" fill="#0F6E56" text-anchor="middle">user-input odds</text>
+<rect x="210" y="281" width="260" height="48" rx="8" fill="#f6f8fa" stroke="#8c96a0"/>
+<text x="340" y="301" font-size="12.5" font-weight="500" fill="#1f2328" text-anchor="middle">at a favourite 0–0 service game</text>
+<text x="340" y="317" font-size="10.5" fill="#57606a" text-anchor="middle">timestamp-align stat &amp; price</text>
+<line x1="190" y1="305" x2="209" y2="305" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="490" y1="305" x2="471" y2="305" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="340" y1="329" x2="340" y2="345" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<rect x="210" y="346" width="260" height="52" rx="8" fill="#f6f8fa" stroke="#8c96a0"/>
+<text x="340" y="367" font-size="12.5" font-weight="500" fill="#1f2328" text-anchor="middle">fair value q-hat ± CI → edge vs price</text>
+<text x="340" y="384" font-size="10.5" fill="#57606a" text-anchor="middle">outputs O_req and floor s_t*</text>
+<line x1="340" y1="398" x2="340" y2="413" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<polygon points="340,414 435,448 340,482 245,448" fill="#FAECE7" stroke="#993C1D"/>
+<text x="340" y="444" font-size="9.5" fill="#4A1B0C" text-anchor="middle">edge &gt; break-even</text>
+<text x="340" y="458" font-size="9.5" fill="#4A1B0C" text-anchor="middle">+ margin m?</text>
+<rect x="40" y="431" width="150" height="34" rx="8" fill="#f6f8fa" stroke="#8c96a0"/>
+<text x="115" y="452" font-size="10.5" fill="#57606a" text-anchor="middle">no bet — still logs</text>
+<line x1="245" y1="448" x2="191" y2="448" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="216" y="442" font-size="10" fill="#57606a" text-anchor="middle">no</text>
+<text x="353" y="500" font-size="10" fill="#57606a">yes</text>
+<line x1="340" y1="482" x2="340" y2="505" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<rect x="210" y="506" width="260" height="48" rx="8" fill="#f6f8fa" stroke="#8c96a0"/>
+<text x="340" y="526" font-size="12.5" font-weight="500" fill="#1f2328" text-anchor="middle">stake — fractional Kelly (lambda_t)</text>
+<text x="340" y="542" font-size="10.5" fill="#57606a" text-anchor="middle">uncertainty-adjusted · multi-match</text>
+<line x1="340" y1="554" x2="340" y2="571" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<rect x="210" y="572" width="260" height="44" rx="8" fill="#f6f8fa" stroke="#8c96a0"/>
+<text x="340" y="590" font-size="12.5" font-weight="500" fill="#1f2328" text-anchor="middle">advisory output</text>
+<text x="340" y="605" font-size="10.5" fill="#57606a" text-anchor="middle">dashboard + notification</text>
+<line x1="340" y1="616" x2="340" y2="633" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<rect x="210" y="634" width="260" height="48" rx="8" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="340" y="654" font-size="12.5" font-weight="500" fill="#1f2328" text-anchor="middle">human places the wager manually</text>
+<text x="340" y="670" font-size="10.5" fill="#57606a" text-anchor="middle">advisory only · no auto-bet</text>
+<line x1="340" y1="682" x2="340" y2="701" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<line x1="40" y1="696" x2="300" y2="696" stroke="#8c96a0" stroke-dasharray="3 4" opacity="0.55"/>
+<line x1="380" y1="696" x2="640" y2="696" stroke="#8c96a0" stroke-dasharray="3 4" opacity="0.55"/>
+<text x="40" y="693" font-size="10" font-weight="500" fill="#57606a">logging &amp; monitoring — every game</text>
+
+<polyline points="115,465 115,724 209,724" fill="none" stroke="#8c96a0" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#ah)"/>
+<text x="150" y="560" font-size="9.5" fill="#57606a">still logs</text>
+
+<rect x="210" y="702" width="260" height="44" rx="8" fill="#f6f8fa" stroke="#8c96a0"/>
+<text x="340" y="720" font-size="12.5" font-weight="500" fill="#1f2328" text-anchor="middle">shadow-log every 0–0 game</text>
+<text x="340" y="735" font-size="10.5" fill="#57606a" text-anchor="middle">q-hat vs realized hold · bet or not</text>
+<line x1="340" y1="746" x2="340" y2="761" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<rect x="210" y="762" width="260" height="44" rx="8" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="340" y="780" font-size="12.5" font-weight="500" fill="#1f2328" text-anchor="middle">user records closing line → CLV</text>
+<text x="340" y="795" font-size="10.5" fill="#57606a" text-anchor="middle">manual · prospective · secondary · no auto-capture</text>
+<line x1="340" y1="806" x2="340" y2="821" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<rect x="210" y="822" width="260" height="46" rx="8" fill="#f6f8fa" stroke="#8c96a0"/>
+<text x="340" y="842" font-size="12.5" font-weight="500" fill="#1f2328" text-anchor="middle">anytime-valid monitor</text>
+<text x="340" y="857" font-size="10.5" fill="#57606a" text-anchor="middle">calibration + CLV confidence seq.</text>
+<line x1="340" y1="868" x2="340" y2="885" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<!-- PRIMARY gate: price-free calibration/resolution decides go vs shelve -->
+<polygon points="340,886 445,918 340,950 235,918" fill="#FAECE7" stroke="#993C1D"/>
+<text x="340" y="909" font-size="9.5" fill="#4A1B0C" text-anchor="middle">PRIMARY: calibration/resolution</text>
+<text x="340" y="922" font-size="9.5" fill="#4A1B0C" text-anchor="middle">holds? (slope~1, intercept~0,</text>
+<text x="340" y="935" font-size="9.5" fill="#4A1B0C" text-anchor="middle">Brier skill vs g(p0) &gt; 0)</text>
+<rect x="30" y="901" width="164" height="34" rx="8" fill="#F5C4B3" stroke="#993C1D"/>
+<text x="112" y="922" font-size="10.5" fill="#4A1B0C" text-anchor="middle">shelve / iterate</text>
+<line x1="235" y1="918" x2="195" y2="918" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="215" y="912" font-size="10" fill="#57606a" text-anchor="middle">no</text>
+<text x="353" y="972" font-size="10" fill="#57606a">yes — go (ship advisory)</text>
+<line x1="340" y1="950" x2="340" y2="985" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+
+<!-- SECONDARY gate: CLV lower bound governs ONLY lambda-scaling / betting-edge claim -->
+<polygon points="340,986 445,1018 340,1050 235,1018" fill="#FAECE7" stroke="#993C1D"/>
+<text x="340" y="1009" font-size="9.5" fill="#4A1B0C" text-anchor="middle">SECONDARY: CLV lower</text>
+<text x="340" y="1022" font-size="9.5" fill="#4A1B0C" text-anchor="middle">bound &gt; 0?</text>
+<text x="340" y="1035" font-size="9" fill="#7a4a33" text-anchor="middle">(gates lambda_t scaling only)</text>
+<rect x="498" y="1001" width="138" height="34" rx="8" fill="#9FE1CB" stroke="#0F6E56"/>
+<text x="567" y="1022" font-size="10.5" fill="#04342C" text-anchor="middle">scale lambda_t (edge)</text>
+<line x1="445" y1="1018" x2="497" y2="1018" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="472" y="1012" font-size="10" fill="#57606a" text-anchor="middle">yes</text>
+<rect x="18" y="1001" width="176" height="34" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="106" y="1017" font-size="10" fill="#04342C" text-anchor="middle">honest — ship advisory,</text>
+<text x="106" y="1029" font-size="10" fill="#04342C" text-anchor="middle">hold lambda_t (not tradable)</text>
+<line x1="235" y1="1018" x2="195" y2="1018" stroke="#8c96a0" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="215" y="1012" font-size="10" fill="#57606a" text-anchor="middle">no</text>
+
+<polyline points="470,845 628,845 628,530 471,530" fill="none" stroke="#0F6E56" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#aht)"/>
+<text x="638" y="688" font-size="9.5" fill="#0F6E56" text-anchor="middle" transform="rotate(90 638 688)">lambda_t update — evidence, not P&amp;L</text>
+</svg>
